@@ -1,85 +1,20 @@
 # SoldNSU — Database Design
 
-## 1. ER diagram
+## 1. ER diagram (Chen notation)
 
-GitHub renders this Mermaid diagram automatically.
+![SoldNSU ER diagram in Chen notation](soldnsu-er-chen.png)
 
-```mermaid
-erDiagram
-    USERS ||--o{ POSTS : "sells"
-    USERS ||--o{ MESSAGES : "sends"
-    USERS ||--o{ MESSAGES : "is buyer in"
-    USERS ||--o{ UNIVERSAL_CHAT : "writes"
-    POSTS ||--o{ MESSAGES : "is discussed in"
-    POSTS ||--o{ POST_STATUS_LOG : "has history"
-    CATEGORIES ||--o{ POSTS : "classifies"
-    SEGMENTS ||--o{ POSTS : "groups"
+A scalable version is in [soldnsu-er-chen.svg](soldnsu-er-chen.svg).
 
-    USERS {
-        int id PK
-        varchar name
-        varchar email UK
-        varchar password_hash
-        tinyint is_admin
-        tinyint is_banned
-        datetime created_at
-    }
-    POSTS {
-        int id PK
-        int owner_id FK
-        varchar title
-        text description
-        decimal price
-        varchar category FK
-        varchar segment FK
-        varchar photo
-        varchar status "pending | approved | rejected"
-        tinyint sold
-        datetime created_at
-    }
-    CATEGORIES {
-        int id PK
-        varchar name UK
-    }
-    SEGMENTS {
-        varchar code PK
-        varchar label
-    }
-    MESSAGES {
-        int id PK
-        int post_id FK
-        int buyer_id FK
-        int sender_id FK
-        text body
-        datetime created_at
-    }
-    UNIVERSAL_CHAT {
-        int id PK
-        int user_id FK
-        text body
-        tinyint approved
-        datetime created_at
-    }
-    CARDS {
-        int id PK
-        varchar title
-        varchar url
-        varchar image
-        int position
-        tinyint active
-    }
-    POST_STATUS_LOG {
-        int id PK
-        int post_id FK
-        varchar old_status
-        varchar new_status
-        tinyint old_sold
-        tinyint new_sold
-        datetime changed_at
-    }
-```
+How to read it:
 
-`CARDS` stands alone: it holds the quick-link cards on the home page and has no relationship with the other tables.
+- **Rectangles** are entity sets: USERS, POSTS, CATEGORIES, SEGMENTS, MESSAGES, UNIVERSAL_CHAT, POST_STATUS_LOG, CARDS.
+- **Ellipses** are attributes. An **underlined** attribute is the primary key.
+- **Diamonds** are relationship sets. Each one is labelled with its cardinality ratio (1 or N) on both sides.
+- A **double line** means total participation: every row on that side must take part in the relationship. A single line means partial participation.
+- Foreign keys are not drawn as attributes. In Chen notation each foreign key is represented by its relationship. The mapping is in section 3.
+- Admins are not a separate entity. An admin is a USERS row with `is_admin = 1`.
+- `CARDS` stands alone: it holds the quick-link cards on the home page and has no relationship with the other tables.
 
 ## 2. Relational schema
 
@@ -94,16 +29,20 @@ Primary keys are **bold**, foreign keys are *italic*.
 - cards(**id**, title, url, image, position, active)
 - post_status_log(**id**, *post_id* → posts.id, old_status, new_status, old_sold, new_sold, changed_at)
 
-## 3. Cardinality and participation
+## 3. Relationships, cardinality and participation
 
-| Relationship | Cardinality | Notes |
-|---|---|---|
-| user sells post | 1 : N | every post must have an owner (total participation of posts) |
-| category classifies post | 1 : N | a category may have no posts yet |
-| segment groups post | 1 : N | only two segments: `university`, `universal` |
-| post has messages | 1 : N | one conversation = all messages with the same (post_id, buyer_id) |
-| user writes universal_chat | 1 : N | shown to everyone only after an admin approves it |
-| post has status-log rows | 1 : N | rows are written by triggers, never by the app |
+| Relationship (Chen) | Entities | Cardinality | Participation | Implemented by |
+|---|---|---|---|---|
+| Sells | USERS – POSTS | 1 : N | POSTS total, USERS partial | `posts.owner_id` (NOT NULL) |
+| Classifies | CATEGORIES – POSTS | 1 : N | POSTS total, CATEGORIES partial | `posts.category` (NOT NULL) |
+| Groups | SEGMENTS – POSTS | 1 : N | POSTS total, SEGMENTS partial | `posts.segment` (NOT NULL) |
+| Discussed_In | POSTS – MESSAGES | 1 : N | MESSAGES total, POSTS partial | `messages.post_id` (NOT NULL) |
+| Sends | USERS – MESSAGES | 1 : N | MESSAGES total, USERS partial | `messages.sender_id` (NOT NULL) |
+| Is_Buyer_In | USERS – MESSAGES | 1 : N | MESSAGES total, USERS partial | `messages.buyer_id` (NOT NULL) |
+| Writes | USERS – UNIVERSAL_CHAT | 1 : N | UNIVERSAL_CHAT total, USERS partial | `universal_chat.user_id` (NOT NULL) |
+| Has_History | POSTS – POST_STATUS_LOG | 1 : N | POST_STATUS_LOG total, POSTS partial | `post_status_log.post_id` (NOT NULL) |
+
+One conversation is all messages with the same (post_id, buyer_id). The sender is either that buyer or the post's owner. Universal-chat messages are shown to everyone only after an admin approves them. Status-log rows are written by triggers, never by the app.
 
 ## 4. Normalization
 
@@ -136,6 +75,7 @@ Primary keys are **bold**, foreign keys are *italic*.
 | `idx_posts_created (created_at)` | date reports |
 | `idx_msg_thread (post_id, buyer_id, id)` | loading one conversation in order |
 | `idx_uchat_approved (approved, id)` | universal chat and the moderation queue |
+| `idx_log_post (post_id, id)` | one post's status history |
 
 ## 7. Views, triggers and procedures
 
