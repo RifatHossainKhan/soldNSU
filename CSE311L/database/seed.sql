@@ -20,7 +20,7 @@ INSERT IGNORE INTO users (id, name, email, password_hash, is_admin, is_banned, c
 INSERT IGNORE INTO posts (id, owner_id, title, description, price, category, segment, photo, status, sold, created_at) VALUES
 (1, 1, 'Desktop computer (Core i7, 10th gen)', 'A new computer with a Core i7 10th gen processor.', 50000, 'Electronics', 'universal', 'sample_01_computer.png', 'approved', 0, '2026-11-15 20:57:30'),
 (2, 1, 'CSE311 lab textbook', 'CSE311 lab textbook in good condition.', 100, 'Books', 'university', 'sample_02_books.jpeg', 'approved', 0, '2026-11-15 20:58:29'),
-(3, 2, 'CSE311L lab report (soft copy)', 'A lab report soft copy for reference.', 20, 'Other', 'university', 'sample_03_lab-report.png', 'approved', 0, '2026-11-15 21:02:03');
+(3, 2, 'CSE311L lab notes (handwritten)', 'Handwritten notes from the CSE311L lab sessions: joins, subqueries and normalization, with worked examples.', 150, 'Books', 'university', 'sample_03_lab-report.png', 'approved', 0, '2026-11-15 21:02:03');
 
 INSERT IGNORE INTO `posts` (`id`, `owner_id`, `title`, `description`, `price`, `category`, `segment`, `photo`, `status`, `sold`, `created_at`) VALUES
 (4, 2, 'Database System Concepts (7th ed.)', 'Silberschatz, Korth, Sudarshan. Clean copy for CSE311, no highlighting, only a few pencil notes in chapters 3 and 4.', 650, 'Books', 'university', 'sample_04_database-system-concepts-7th-ed.png', 'approved', 0, '2026-11-16 09:00:00'),
@@ -51,15 +51,15 @@ INSERT IGNORE INTO posts (id, owner_id, title, description, price, category, seg
 UPDATE posts SET sold = 1 WHERE id IN (8, 15) AND sold = 0;
 
 INSERT IGNORE INTO messages (id, post_id, buyer_id, sender_id, body, created_at) VALUES
-(1, 3,  3, 3, 'Hi, how can I get this report?',              '2026-11-15 21:03:54'),
-(2, 3,  3, 2, 'I can send it on WhatsApp after payment.',    '2026-11-15 21:10:00'),
+(1, 3,  3, 3, 'Hi, are these notes still available?',        '2026-11-15 21:03:54'),
+(2, 3,  3, 2, 'Yes, I can bring them to campus on Sunday.',  '2026-11-15 21:10:00'),
 (3, 11, 3, 3, 'Is the Raspberry Pi still available?',         '2026-11-18 18:00:00'),
 (4, 11, 3, 1, 'Yes, you can pick it up at NSU tomorrow.',     '2026-11-18 18:05:00'),
 (5, 4,  1, 1, 'Would you take 550 for the DB book?',          '2026-11-19 09:15:00');
 
 INSERT IGNORE INTO universal_chat (id, user_id, body, approved, created_at) VALUES
 (1, 1, 'Welcome to SoldNSU!', 1, '2026-11-15 20:58:47'),
-(2, 3, 'Does anyone have a CSE311L report 1?', 1, '2026-11-15 20:59:05'),
+(2, 3, 'Does anyone have CSE311L lab notes?', 1, '2026-11-15 20:59:05'),
 (3, 2, 'I have one, check /post/3', 1, '2026-11-15 21:03:12'),
 (4, 3, 'Anyone selling a lab coat?', 0, '2026-11-21 10:00:00');
 
