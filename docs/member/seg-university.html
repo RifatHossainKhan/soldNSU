@@ -1,0 +1,450 @@
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products · SoldNSU</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:#111827;color:#f9fafb;font:14px/1.5 system-ui,sans-serif;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center"><span>📌 <b>SoldNSU static preview</b> — the real app runs on Flask + MySQL (<a style="color:#93c5fd" href="https://github.com/RifatHossainKhan/soldNSU">source code</a>). Saving, posting and chatting are turned off here.</span><span style="margin-left:auto">View as: <a style="color:#93c5fd" href="../index.html">Visitor</a> · <b>Member (Demo Seller)</b> · <a style="color:#93c5fd" href="../admin/index.html">Admin</a></span><style>.demo-bar a{color:#93c5fd}</style></div><div id="demo-note" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;z-index:1000;font:14px system-ui">This is a static preview, so changes are not saved. Run the Flask app to try it for real.</div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="logo" href="index.html">
+      <div class="logo-mark">S</div>
+      <div><b>Sold<span>NSU</span></b><small>Build for future</small></div>
+    </a>
+    <nav class="nav">
+      <div class="nav-label">Marketplace</div>
+      <a class="" href="index.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Products</span></a>
+      <a class="on" href="seg-university.html"><svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg><span>University Goods</span></a>
+      <a class="" href="seg-universal.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Universal Products</span></a>
+
+      <div class="nav-label">Account</div>
+      
+        <a class="" href="my-posts.html"><svg class="i" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>My Products</span></a>
+        <a class="" href="sell.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Sell</span></a>
+        <a class="" href="inbox.html"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-5.4A8 8 0 1121 12z"/></svg><span>Messages</span></a>
+        <a class="" href="universal-chat.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2.2.6 4 2.2 4 5.2"/></svg><span>Universal Chat</span></a>
+        
+      
+    </nav>
+    
+    <div class="side-foot">
+      <div class="usercard">
+        <div class="avatar">D</div>
+        <div><b>Demo Seller</b><small>Member</small></div>
+      </div>
+    </div>
+    
+  </aside>
+
+  <div class="content">
+    <header class="topbar"><div class="bar">
+      <div class="top-title"><b>Products</b><small>SoldNSU · Build For Future</small></div>
+      <div class="top-actions">
+        
+          <a class="btn small" href="sell.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> Sell</a>
+          <form method="post" action="#" data-demo="1" class="inline">
+            <input type="hidden" name="csrf" value="e06b556ec739446a86abd18f76d0a508">
+            <button class="btn small ghost"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg> Logout</button>
+          </form>
+        
+      </div>
+    </div></header>
+
+    <main class="page">
+      
+        
+      
+      
+
+
+<section class="hero">
+  <h1>HI ! NSUers</h1>
+
+  
+  
+  
+  <div class="marquee" aria-label="Play cards">
+    <div class="track" style="--dur: 72s">
+      
+      <div class="group">
+        
+        <a class="hcard" href="https://www.northsouth.edu" target="_blank" rel="noopener noreferrer">
+          <span class="ph">N</span>
+          <span class="t">NSU Website</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="seg-university.html">
+          <span class="ph">U</span>
+          <span class="t">University Goods</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="sell.html">
+          <span class="ph">S</span>
+          <span class="t">Sell an item</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="https://www.northsouth.edu" target="_blank" rel="noopener noreferrer">
+          <span class="ph">N</span>
+          <span class="t">NSU Website</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="seg-university.html">
+          <span class="ph">U</span>
+          <span class="t">University Goods</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="sell.html">
+          <span class="ph">S</span>
+          <span class="t">Sell an item</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="https://www.northsouth.edu" target="_blank" rel="noopener noreferrer">
+          <span class="ph">N</span>
+          <span class="t">NSU Website</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="seg-university.html">
+          <span class="ph">U</span>
+          <span class="t">University Goods</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="sell.html">
+          <span class="ph">S</span>
+          <span class="t">Sell an item</span><span class="arrow">↗</span>
+        </a>
+        
+      </div>
+      
+      <div class="group" aria-hidden="true">
+        
+        <a class="hcard" href="https://www.northsouth.edu" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="ph">N</span>
+          <span class="t">NSU Website</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="seg-university.html" tabindex="-1">
+          <span class="ph">U</span>
+          <span class="t">University Goods</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="sell.html" tabindex="-1">
+          <span class="ph">S</span>
+          <span class="t">Sell an item</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="https://www.northsouth.edu" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="ph">N</span>
+          <span class="t">NSU Website</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="seg-university.html" tabindex="-1">
+          <span class="ph">U</span>
+          <span class="t">University Goods</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="sell.html" tabindex="-1">
+          <span class="ph">S</span>
+          <span class="t">Sell an item</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="https://www.northsouth.edu" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="ph">N</span>
+          <span class="t">NSU Website</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="seg-university.html" tabindex="-1">
+          <span class="ph">U</span>
+          <span class="t">University Goods</span><span class="arrow">↗</span>
+        </a>
+        
+        <a class="hcard" href="sell.html" tabindex="-1">
+          <span class="ph">S</span>
+          <span class="t">Sell an item</span><span class="arrow">↗</span>
+        </a>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+
+  
+  <form class="search" method="get">
+    <input type="hidden" name="segment" value="university">
+    <input type="hidden" name="category" value="">
+    <span class="si"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+    <input type="search" name="q" value="" placeholder="What are you looking for?">
+    <button class="btn">Search</button>
+  </form>
+  <div class="hero-intro">
+  <h3>Your campus, your marketplace, your community.</h3>
+  <p>At soldNSU, you can buy what you need, sell what you no longer use, and connect with fellow NSU students. </p>
+</div>
+</section>
+
+<form class="chips" method="get">
+  <input type="hidden" name="q" value="">
+  <input type="hidden" name="segment" value="university">
+  <a class="chip " href="index.html">All</a>
+  
+    <a class="chip on" href="seg-university.html">University Educational Product</a>
+  
+    <a class="chip " href="seg-universal.html">Universal Product</a>
+  
+  <select class="chip" name="category" onchange="this.form.submit()">
+    <option value="">All Categories</option>
+    <option >Books</option><option >Electronics</option><option >Stationery</option><option >Furniture</option><option >Clothing</option><option >Lab Equipment</option><option >Bikes &amp; Transport</option><option >Other</option>
+  </select>
+</form>
+
+<div class="section-head">
+  <h2>University Educational Product</h2>
+  <span>12 items</span>
+</div>
+
+
+<div class="grid">
+  
+  <a class="card" href="post-13.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_13_thomas-calculus-14th-ed.png" alt="">
+      
+      <span class="tag white">Books</span>
+    </div>
+    <div class="card-body">
+      <h3>Thomas&#39; Calculus (14th ed.)</h3>
+      <div class="price">৳500</div>
+      <div class="meta">
+        <span class="avatar">A</span>Admin
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-12.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_12_digital-multimeter-dt830.png" alt="">
+      
+      <span class="tag white">Lab Equipment</span>
+    </div>
+    <div class="card-body">
+      <h3>Digital Multimeter DT830</h3>
+      <div class="price">৳600</div>
+      <div class="meta">
+        <span class="avatar">D</span>Demo Seller
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-11.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_11_raspberry-pi-4-model-b-4gb.png" alt="">
+      
+      <span class="tag white">Lab Equipment</span>
+    </div>
+    <div class="card-body">
+      <h3>Raspberry Pi 4 Model B (4GB)</h3>
+      <div class="price">৳7500</div>
+      <div class="meta">
+        <span class="avatar">A</span>Admin
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-10.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_10_white-lab-coat-size-m.png" alt="">
+      
+      <span class="tag white">Clothing</span>
+    </div>
+    <div class="card-body">
+      <h3>White Lab Coat (size M)</h3>
+      <div class="price">৳400</div>
+      <div class="meta">
+        <span class="avatar">D</span>Demo Seller
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-9.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_09_engineering-drawing-kit.png" alt="">
+      
+      <span class="tag white">Stationery</span>
+    </div>
+    <div class="card-body">
+      <h3>Engineering Drawing Kit</h3>
+      <div class="price">৳450</div>
+      <div class="meta">
+        <span class="avatar">A</span>Admin
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-8.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_08_cse311l-lab-manual-printed.png" alt="">
+      
+      <span class="tag white">Books</span>
+    </div>
+    <div class="card-body">
+      <h3>CSE311L Lab Manual (printed)</h3>
+      <div class="price">৳120</div>
+      <div class="meta">
+        <span class="avatar">D</span>Demo Seller
+        <span class="tag sold" style="margin-left:auto">Sold</span>
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-7.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_07_breadboard-jumper-wire-set.png" alt="">
+      
+      <span class="tag white">Lab Equipment</span>
+    </div>
+    <div class="card-body">
+      <h3>Breadboard + Jumper Wire Set</h3>
+      <div class="price">৳350</div>
+      <div class="meta">
+        <span class="avatar">A</span>Admin
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-6.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_06_arduino-uno-r3-starter-kit.png" alt="">
+      
+      <span class="tag white">Lab Equipment</span>
+    </div>
+    <div class="card-body">
+      <h3>Arduino Uno R3 Starter Kit</h3>
+      <div class="price">৳1500</div>
+      <div class="meta">
+        <span class="avatar">D</span>Demo Seller
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-5.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_05_casio-fx-991ex-calculator.png" alt="">
+      
+      <span class="tag white">Stationery</span>
+    </div>
+    <div class="card-body">
+      <h3>Casio fx-991EX Calculator</h3>
+      <div class="price">৳1800</div>
+      <div class="meta">
+        <span class="avatar">A</span>Admin
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-4.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_04_database-system-concepts-7th-ed.png" alt="">
+      
+      <span class="tag white">Books</span>
+    </div>
+    <div class="card-body">
+      <h3>Database System Concepts (7th ed.)</h3>
+      <div class="price">৳650</div>
+      <div class="meta">
+        <span class="avatar">D</span>Demo Seller
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-3.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_03_lab-report.png" alt="">
+      
+      <span class="tag white">Books</span>
+    </div>
+    <div class="card-body">
+      <h3>CSE311L lab notes (handwritten)</h3>
+      <div class="price">৳150</div>
+      <div class="meta">
+        <span class="avatar">D</span>Demo Seller
+        
+      </div>
+    </div>
+  </a>
+  
+  <a class="card" href="post-2.html">
+    <div class="thumb">
+      <img src="../static/uploads/sample_02_books.jpeg" alt="">
+      
+      <span class="tag white">Books</span>
+    </div>
+    <div class="card-body">
+      <h3>CSE311 lab textbook</h3>
+      <div class="price">৳100</div>
+      <div class="meta">
+        <span class="avatar">A</span>Admin
+        
+      </div>
+    </div>
+  </a>
+  
+</div>
+
+
+    </main>
+
+    <footer class="foot">
+      <div><b>SoldNSU</b> &nbsp;·&nbsp; <span>Build For Future</span></div>
+      <nav>
+        <a href="index.html">Products</a>
+        <a href="sell.html">Sell</a>
+      </nav>
+      <span>© 2026 SoldNSU · One account to buy and sell</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var note=document.getElementById('demo-note');
+  function say(){ if(note){note.style.display='block'; clearTimeout(say.t); say.t=setTimeout(function(){note.style.display='none';},3500);} }
+  var sel=document.querySelector('form.chips select');
+  var q='';
+  function filter(){
+    var cat=sel?sel.value:'', n=0;
+    document.querySelectorAll('.grid .card').forEach(function(c){
+      var tag=c.querySelector('.tag.white'), t=c.querySelector('h3');
+      var ok=(!cat||(tag&&tag.textContent.trim()===cat))&&(!q||(t&&t.textContent.toLowerCase().indexOf(q)>=0));
+      c.style.display=ok?'':'none'; if(ok)n++;
+    });
+    var cnt=document.querySelector('.section-head span'); if(cnt) cnt.textContent=n+' item'+(n==1?'':'s');
+  }
+  if(sel){ sel.removeAttribute('onchange'); sel.addEventListener('change',filter); }
+  document.addEventListener('submit',function(e){
+    var f=e.target; e.preventDefault();
+    if(f.classList.contains('chips')){ filter(); return; }
+    var box=f.querySelector('input[name=q]:not([type=hidden])');
+    if(box && document.querySelector('.grid')){ q=box.value.trim().toLowerCase(); filter(); return; }
+    say();
+  },true);
+  document.querySelectorAll('a[data-demo]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault(); say();});
+  });
+})();
+</script>
+</body>
+</html>
