@@ -1,0 +1,276 @@
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Reports · SoldNSU</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:#111827;color:#f9fafb;font:14px/1.5 system-ui,sans-serif;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center"><span>📌 <b>SoldNSU static preview</b> — the real app runs on Flask + MySQL (<a style="color:#93c5fd" href="https://github.com/RifatHossainKhan/soldNSU">source code</a>). Saving, posting and chatting are turned off here.</span><span style="margin-left:auto">View as: <a style="color:#93c5fd" href="../index.html">Visitor</a> · <a style="color:#93c5fd" href="../member/index.html">Member (Demo Seller)</a> · <b>Admin</b></span><style>.demo-bar a{color:#93c5fd}</style></div><div id="demo-note" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;z-index:1000;font:14px system-ui">This is a static preview, so changes are not saved. Run the Flask app to try it for real.</div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="logo" href="index.html">
+      <div class="logo-mark">S</div>
+      <div><b>Sold<span>NSU</span></b><small>Build for future</small></div>
+    </a>
+    <nav class="nav">
+      <div class="nav-label">Marketplace</div>
+      <a class="" href="index.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Products</span></a>
+      <a class="" href="seg-university.html"><svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg><span>University Goods</span></a>
+      <a class="" href="seg-universal.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Universal Products</span></a>
+
+      <div class="nav-label">Account</div>
+      
+        <a class="" href="my-posts.html"><svg class="i" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>My Products</span></a>
+        <a class="" href="sell.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Sell</span></a>
+        <a class="" href="inbox.html"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-5.4A8 8 0 1121 12z"/></svg><span>Messages</span></a>
+        <a class="" href="universal-chat.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2.2.6 4 2.2 4 5.2"/></svg><span>Universal Chat</span></a>
+        
+          <div class="nav-label">Administration</div>
+          <a class="on" href="admin.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin Panel</span></a>
+        
+      
+    </nav>
+    
+    <div class="side-foot">
+      <div class="usercard">
+        <div class="avatar">A</div>
+        <div><b>Admin</b><small>Administrator</small></div>
+      </div>
+    </div>
+    
+  </aside>
+
+  <div class="content">
+    <header class="topbar"><div class="bar">
+      <div class="top-title"><b>Admin · Reports</b><small>SoldNSU · Build For Future</small></div>
+      <div class="top-actions">
+        
+          <a class="btn small" href="sell.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> Sell</a>
+          <form method="post" action="#" data-demo="1" class="inline">
+            <input type="hidden" name="csrf" value="bc6e15c2ede14470b04124fda898d798">
+            <button class="btn small ghost"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg> Logout</button>
+          </form>
+        
+      </div>
+    </div></header>
+
+    <main class="page">
+      
+        
+      
+      
+
+<div class="subtabs">
+  <a class="" href="admin.html">Dashboard</a>
+  <a class="" href="admin-posts.html">Posts</a>
+  <a class="" href="admin-users.html">Manage users</a>
+  <a class="" href="admin-chat.html">Universal chat</a>
+  <a class="" href="admin-cards.html">Play cards</a>
+  <a class="on" href="admin-reports.html">Reports</a>
+</div>
+
+<div class="reports">
+<h2>Reports</h2>
+<p class="muted">Built from the database views <code>v_segment_summary</code>, <code>v_category_summary</code>
+and <code>v_seller_stats</code>, and the trigger-filled table <code>post_status_log</code>.</p>
+
+<h3>By segment</h3>
+<table class="table">
+  <tr><th>Segment</th><th>Total</th><th>Pending</th><th>Approved</th><th>Rejected</th></tr>
+  
+  <tr><td>Universal Product</td><td>12</td><td>0</td>
+      <td>11</td><td>1</td></tr>
+  
+  <tr><td>University Educational Product</td><td>13</td><td>1</td>
+      <td>12</td><td>0</td></tr>
+  
+</table>
+
+<h3>By category</h3>
+<table class="table">
+  <tr><th>Category</th><th>Posts</th><th>Live</th><th>Sold</th><th>Avg price</th><th>Min</th><th>Max</th></tr>
+  
+  <tr><td>Electronics</td><td>8</td><td>7</td><td>1</td>
+      <td>৳8171</td>
+      <td>৳450</td>
+      <td>৳50000</td></tr>
+  
+  <tr><td>Books</td><td>5</td><td>5</td><td>1</td>
+      <td>৳304</td>
+      <td>৳100</td>
+      <td>৳650</td></tr>
+  
+  <tr><td>Lab Equipment</td><td>4</td><td>4</td><td>0</td>
+      <td>৳2488</td>
+      <td>৳350</td>
+      <td>৳7500</td></tr>
+  
+  <tr><td>Clothing</td><td>3</td><td>3</td><td>0</td>
+      <td>৳700</td>
+      <td>৳400</td>
+      <td>৳900</td></tr>
+  
+  <tr><td>Stationery</td><td>3</td><td>2</td><td>0</td>
+      <td>৳1125</td>
+      <td>৳450</td>
+      <td>৳1800</td></tr>
+  
+  <tr><td>Bikes &amp; Transport</td><td>1</td><td>1</td><td>0</td>
+      <td>৳9000</td>
+      <td>৳9000</td>
+      <td>৳9000</td></tr>
+  
+  <tr><td>Furniture</td><td>1</td><td>1</td><td>0</td>
+      <td>৳3500</td>
+      <td>৳3500</td>
+      <td>৳3500</td></tr>
+  
+  <tr><td>Other</td><td>0</td><td>0</td><td>0</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td></tr>
+  
+</table>
+
+<h3>Sellers</h3>
+<table class="table">
+  <tr><th>Member</th><th>Posts</th><th>Live</th><th>Sold</th><th>Sold value</th><th>Buyer chats</th></tr>
+  
+  <tr><td>Demo Seller<br><small>seller@soldnsu.local</small></td><td>11</td><td>11</td>
+      <td>1</td><td>৳120</td><td>2</td></tr>
+  
+  <tr><td>Demo Buyer<br><small>buyer@soldnsu.local</small></td><td>2</td><td>0</td>
+      <td>0</td><td>৳0</td><td>0</td></tr>
+  
+</table>
+
+<h3>Recent status changes</h3>
+<table class="table">
+  <tr><th>When</th><th>Post</th><th>Status</th><th>Sold</th></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-15.html">Wireless Mouse</a></td>
+      <td>approved → <b>approved</b></td>
+      <td>yes</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-8.html">CSE311L Lab Manual (printed)</a></td>
+      <td>approved → <b>approved</b></td>
+      <td>yes</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-25.html">Old phone charger</a></td>
+      <td>new → <b>rejected</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-24.html">Used scientific calculator</a></td>
+      <td>new → <b>pending</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-23.html">Hoodie, size L (black)</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-22.html">LED Table Lamp</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-21.html">Waterproof Laptop Backpack</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-20.html">Power Bank 10000mAh</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-19.html">Bluetooth Headphones</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-18.html">Laptop Cooling Pad</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-17.html">Bicycle, 26 inch</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-16.html">Mechanical Keyboard (Blue switch)</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-15.html">Wireless Mouse</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-14.html">Study Table with Drawer</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+  <tr><td><small>2026-12-10 17:49:40</small></td>
+      <td><a href="post-13.html">Thomas&#39; Calculus (14th ed.)</a></td>
+      <td>new → <b>approved</b></td>
+      <td>no</td></tr>
+  
+</table>
+</div>
+
+
+    </main>
+
+    <footer class="foot">
+      <div><b>SoldNSU</b> &nbsp;·&nbsp; <span>Build For Future</span></div>
+      <nav>
+        <a href="index.html">Products</a>
+        <a href="sell.html">Sell</a>
+      </nav>
+      <span>© 2026 SoldNSU · One account to buy and sell</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var note=document.getElementById('demo-note');
+  function say(){ if(note){note.style.display='block'; clearTimeout(say.t); say.t=setTimeout(function(){note.style.display='none';},3500);} }
+  var sel=document.querySelector('form.chips select');
+  var q='';
+  function filter(){
+    var cat=sel?sel.value:'', n=0;
+    document.querySelectorAll('.grid .card').forEach(function(c){
+      var tag=c.querySelector('.tag.white'), t=c.querySelector('h3');
+      var ok=(!cat||(tag&&tag.textContent.trim()===cat))&&(!q||(t&&t.textContent.toLowerCase().indexOf(q)>=0));
+      c.style.display=ok?'':'none'; if(ok)n++;
+    });
+    var cnt=document.querySelector('.section-head span'); if(cnt) cnt.textContent=n+' item'+(n==1?'':'s');
+  }
+  if(sel){ sel.removeAttribute('onchange'); sel.addEventListener('change',filter); }
+  document.addEventListener('submit',function(e){
+    var f=e.target; e.preventDefault();
+    if(f.classList.contains('chips')){ filter(); return; }
+    var box=f.querySelector('input[name=q]:not([type=hidden])');
+    if(box && document.querySelector('.grid')){ q=box.value.trim().toLowerCase(); filter(); return; }
+    say();
+  },true);
+  document.querySelectorAll('a[data-demo]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault(); say();});
+  });
+})();
+</script>
+</body>
+</html>
