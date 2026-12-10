@@ -19,14 +19,6 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 UPLOAD_DIR = os.path.join(BASE_DIR, "static", "uploads")
 ALLOWED_EXT = {"png", "jpg", "jpeg", "gif", "webp"}
 
-# The two segments from the sketch
-SEGMENTS = {
-    "university": "University Educational Product",
-    "universal": "Universal Product",
-}
-CATEGORIES = ["Books", "Electronics", "Stationery", "Furniture", "Clothing",
-              "Lab Equipment", "Bikes & Transport", "Other"]
-
 app = Flask(__name__)
 
 
@@ -222,6 +214,34 @@ def _init_db():
     db.close()
 
 
+# ---------------------------------------------------------------- lookup data
+# Segments and categories are read from their own tables (segments, categories),
+# never typed into the code. Each request queries them once and keeps the result in g.
+def get_segments():
+    """{code: label} from the segments table, e.g. {'university': 'University Educational Product'}."""
+    if "segments" not in g:
+        rows = get_db().execute("SELECT code, label FROM segments ORDER BY code DESC").fetchall()
+        g.segments = {r["code"]: r["label"] for r in rows}
+    return g.segments
+
+
+def get_categories():
+    """Category names from the categories table, in id order."""
+    if "categories" not in g:
+        rows = get_db().execute("SELECT name FROM categories ORDER BY id").fetchall()
+        g.categories = [r["name"] for r in rows]
+    return g.categories
+
+
+@app.context_processor
+def inject_segments():
+    # Templates use SEGMENTS to show segment labels; it comes from the database.
+    try:
+        return {"SEGMENTS": get_segments()}
+    except Exception:
+        return {"SEGMENTS": {}}
+
+
 # ---------------------------------------------------------------- auth
 @app.before_request
 def load_user():
@@ -263,7 +283,6 @@ def csrf_token():
 
 
 app.jinja_env.globals["csrf_token"] = csrf_token
-app.jinja_env.globals["SEGMENTS"] = SEGMENTS
 
 
 @app.before_request
@@ -349,10 +368,10 @@ def home():
     sql = ("SELECT p.*, u.name AS owner_name FROM posts p JOIN users u ON u.id=p.owner_id "
            "WHERE p.status='approved'")
     args = []
-    if segment in SEGMENTS:
+    if segment in get_segments():
         sql += " AND p.segment=?"
         args.append(segment)
-    if category in CATEGORIES:
+    if category in get_categories():
         sql += " AND p.category=?"
         args.append(category)
     if q:
@@ -364,7 +383,7 @@ def home():
     posts = db.execute(sql, args).fetchall()
     cards = db.execute("SELECT * FROM cards WHERE active=1 ORDER BY `position`, id").fetchall()
     return render_template("home.html", posts=posts, segment=segment,
-                           category=category, q=q, categories=CATEGORIES, cards=cards)
+                           category=category, q=q, categories=get_categories(), cards=cards)
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -424,14 +443,14 @@ def sell():
         category = request.form["category"]
         segment = request.form["segment"]
         price = parse_price(request.form["price"])
-        if not title or price < 0 or category not in CATEGORIES or segment not in SEGMENTS:
+        if not title or price < 0 or category not in get_categories() or segment not in get_segments():
             flash("Please enter a title, a valid price, category and segment.", "error")
-            return render_template("sell.html", categories=CATEGORIES, form=request.form)
+            return render_template("sell.html", categories=get_categories(), form=request.form)
         try:
             photo = save_photo(request.files.get("photo"))
         except ValueError as e:
             flash(str(e), "error")
-            return render_template("sell.html", categories=CATEGORIES, form=request.form)
+            return render_template("sell.html", categories=get_categories(), form=request.form)
         db = get_db()
         db.execute("INSERT INTO posts(owner_id,title,description,price,category,segment,photo) "
                    "VALUES(?,?,?,?,?,?,?)",
@@ -439,7 +458,7 @@ def sell():
         db.commit()
         flash("Post submitted! It will appear once an admin approves it.", "ok")
         return redirect(url_for("my_posts"))
-    return render_template("sell.html", categories=CATEGORIES, form={})
+    return render_template("sell.html", categories=get_categories(), form={})
 
 
 @app.route("/my-posts")
@@ -473,7 +492,7 @@ def post_detail(post_id):
     is_admin = g.user and g.user["is_admin"]
     if post["status"] != "approved" and not (is_owner or is_admin):
         abort(404)
-    return render_template("post.html", post=post, categories=CATEGORIES)
+    return render_template("post.html", post=post, categories=get_categories())
 
 
 # ---------------------------------------------------------------- chat with owner
@@ -604,7 +623,7 @@ def admin_reject_post(post_id):
 @admin_required
 def admin_edit_segment(post_id):
     segment = request.form["segment"]
-    if segment not in SEGMENTS:
+    if segment not in get_segments():
         abort(400)
     db = get_db()
     db.execute("UPDATE posts SET segment=? WHERE id=?", (segment, post_id))
@@ -637,7 +656,7 @@ def admin_edit_post(post_id):
         price = parse_price(request.form["price"])
         category, segment = request.form["category"], request.form["segment"]
         title = request.form["title"].strip()[:255]
-        if not title or price < 0 or category not in CATEGORIES or segment not in SEGMENTS:
+        if not title or price < 0 or category not in get_categories() or segment not in get_segments():
             flash("Invalid values.", "error")
         else:
             db.execute("UPDATE posts SET title=?, description=?, price=?, category=?, segment=? "
@@ -646,7 +665,7 @@ def admin_edit_post(post_id):
             db.commit()
             flash("Post updated.", "ok")
             return redirect(url_for("admin_posts"))
-    return render_template("admin/edit_post.html", post=post, categories=CATEGORIES)
+    return render_template("admin/edit_post.html", post=post, categories=get_categories())
 
 
 @app.route("/admin/users")
